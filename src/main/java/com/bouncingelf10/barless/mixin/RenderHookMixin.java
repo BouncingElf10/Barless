@@ -34,8 +34,8 @@ public class RenderHookMixin {
         boolean shouldRender = mc.player == null || mc.gui.screen() != null;
         if (!shouldRender) return;
 
-        int mouseX = (int)(mc.mouseHandler.xpos() * mc.getWindow().getGuiScaledWidth() / mc.getWindow().getScreenWidth());
-        int mouseY = (int)(mc.mouseHandler.ypos() * mc.getWindow().getGuiScaledHeight() / mc.getWindow().getScreenHeight());
+        int mouseX = (int) mc.mouseHandler.getScaledXPos(mc.getWindow());
+        int mouseY = (int) mc.mouseHandler.getScaledYPos(mc.getWindow());
 
         GuiGraphicsExtractor graphics = new GuiGraphicsExtractor(mc, this.renderState, mouseX, mouseY);
 

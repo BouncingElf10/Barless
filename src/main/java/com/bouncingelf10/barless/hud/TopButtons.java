@@ -6,7 +6,7 @@ import com.mojang.blaze3d.platform.Window;
 import dev.bouncingelf10.timelesslib.api.animation.Easing;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.sdl.SDLVideo;
 
@@ -139,7 +139,7 @@ public class TopButtons {
         pose.pushMatrix();
         pose.translate(0f, offsetY);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, baseY, 0, 0, BUTTON_W, BUTTON_H, TEXTURE_W, TEXTURE_H, color);
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, baseY, 0, 0, BUTTON_W, BUTTON_H, TEXTURE_W, TEXTURE_H, color);
 
         pose.popMatrix();
     }

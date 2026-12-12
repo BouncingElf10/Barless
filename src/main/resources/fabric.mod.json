@@ -24,9 +24,9 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.19.5",
-		"minecraft": "26.3",
+		"minecraft": "26.4",
 		"java": ">=25",
 		"fabric-api": "*",
-		"timelesslib": ">=2.0.0-fabric-26.3"
+		"timelesslib": ">=2.0.1-fabric-26.4"
 	}
 }
