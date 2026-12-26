@@ -36,7 +36,7 @@ dependencies {
 
 publishMods {
 	file = remapJar.archiveFile
-	changelog = "Fixed issue where you could still resize while playing in game."
+	changelog = "fixed window buttons and move bar not lining up with the mouse on retina and scaled displays, fixed window getting dragged when holding the mouse over the bar, fixed fullscreen button not saving the fullscreen setting"
 	type = STABLE
 	modLoaders.add("fabric")
 
