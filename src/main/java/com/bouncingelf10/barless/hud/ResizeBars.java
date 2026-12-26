@@ -13,6 +13,9 @@ public class ResizeBars {
 
     private static final int EDGE = 4;
     private static final int CORNER = 10;
+    // same minimum as Window
+    private static final int MIN_WIDTH = 320;
+    private static final int MIN_HEIGHT = 240;
     private static final int BAR_COLOR = 0x55FFFFFF;
 
     private static final CursorType CURSOR_NWSE =
@@ -91,6 +94,7 @@ public class ResizeBars {
     private static void updateCursor(Window window) {
         if (resizing) return;
         if (WindowDragLock.isHeldBy(WindowDragLock.Owner.MOVE)) return;
+        if (hovered == Zone.NONE) return;
 
         window.selectCursor(switch (hovered) {
             case LEFT, RIGHT -> CursorTypes.RESIZE_EW;
@@ -187,8 +191,10 @@ public class ResizeBars {
                     }
                 }
 
-                newW = Math.max(newW, 100);
-                newH = Math.max(newH, 80);
+                newW = Math.max(newW, MIN_WIDTH);
+                newH = Math.max(newH, MIN_HEIGHT);
+                if (newX != startWinX) newX = startWinX + startWinW - newW;
+                if (newY != startWinY) newY = startWinY + startWinH - newH;
 
                 pendingX = newX;
                 pendingY = newY;

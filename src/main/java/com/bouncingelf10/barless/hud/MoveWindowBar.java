@@ -30,6 +30,8 @@ public class MoveWindowBar {
     private static double dragStartMouseX;
     private static double dragStartMouseY;
 
+    private static boolean prevMouseDown = false;
+
     public static void renderAndHandle(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
         Window window = mc.getWindow();
@@ -39,7 +41,7 @@ public class MoveWindowBar {
 
         long handle = acc.barless$getHandle();
         int screenW = window.getGuiScaledWidth();
-        double guiScale = window.getGuiScale();
+        double guiScale = (double) window.getScreenWidth() / window.getGuiScaledWidth();
 
         updateSlide(handle, guiScale);
         updateHover(handle, screenW, guiScale);
@@ -101,7 +103,7 @@ public class MoveWindowBar {
         int barBottom = barTop + BAR_HEIGHT + 6;
 
         if (pressed) {
-            if (!dragging && hovered && guiY >= barTop && guiY <= barBottom) {
+            if (!dragging && !prevMouseDown && hovered && guiY >= barTop && guiY <= barBottom) {
                 if (WindowDragLock.tryAcquire(WindowDragLock.Owner.MOVE)) {
                     dragging = true;
                     dragStartMouseX = mx;
@@ -117,6 +119,8 @@ public class MoveWindowBar {
             }
             dragging = false;
         }
+
+        prevMouseDown = pressed;
     }
 
     private static void render(GuiGraphicsExtractor graphics, int screenW) {
