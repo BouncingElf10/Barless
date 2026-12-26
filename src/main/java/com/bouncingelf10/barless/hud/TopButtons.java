@@ -44,7 +44,7 @@ public class TopButtons {
         Minecraft mc = Minecraft.getInstance();
         Window window = mc.getWindow();
         int screenW = window.getGuiScaledWidth();
-        double guiScale = window.getGuiScale();
+        double guiScale = (double) window.getScreenWidth() / window.getGuiScaledWidth();
 
         updateSlideAndFade(guiScale);
         updateHover(screenW, guiScale);
