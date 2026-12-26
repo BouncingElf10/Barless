@@ -31,6 +31,7 @@ public class ResizeBars {
     }
 
     private static Zone hovered = Zone.NONE;
+    private static boolean cursorChanged = false;
     private static boolean resizing = false;
 
     private static double startMouseX, startMouseY;
@@ -98,6 +99,13 @@ public class ResizeBars {
     private static void updateCursor(long handle) {
         if (resizing) return;
         if (WindowDragLock.isHeldBy(WindowDragLock.Owner.MOVE)) return;
+
+        if (hovered == Zone.NONE) {
+            if (cursorChanged) GLFW.glfwSetCursor(handle, cursorArrow);
+            cursorChanged = false;
+            return;
+        }
+        cursorChanged = true;
 
         switch (hovered) {
             case LEFT, RIGHT -> GLFW.glfwSetCursor(handle, cursorH);
