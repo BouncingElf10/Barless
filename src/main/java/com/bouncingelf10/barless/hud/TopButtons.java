@@ -47,7 +47,7 @@ public class TopButtons {
         Window window = mc.getWindow();
         long handle = ((WindowAccessor) (Object) window).barless$getHandle();
         int screenW = window.getGuiScaledWidth();
-        double guiScale = window.getGuiScale();
+        double guiScale = (double) window.getScreenWidth() / window.getGuiScaledWidth();
 
         updateSlideAndFade(handle, guiScale);
         updateHover(handle, screenW, guiScale);
@@ -168,12 +168,19 @@ public class TopButtons {
         if (state == GLFW.GLFW_PRESS && prevMouseState == GLFW.GLFW_RELEASE) {
             switch (hoveredButton) {
                 case 0 -> GLFW.glfwSetWindowShouldClose(handle, true);
-                case 1 -> Minecraft.getInstance().getWindow().toggleFullScreen();
+                case 1 -> toggleFullscreen();
                 case 2 -> GLFW.glfwIconifyWindow(handle);
             }
         }
 
         prevMouseState = state;
+    }
+
+    private static void toggleFullscreen() {
+        Minecraft mc = Minecraft.getInstance();
+        mc.getWindow().toggleFullScreen();
+        mc.options.fullscreen().set(mc.getWindow().isFullscreen());
+        mc.options.save();
     }
 
     private static int lerpColor(int dark, int light, float t) {

@@ -18,7 +18,7 @@ public class RenderHookMixin {
             method = "render",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/Minecraft;getOverlay()Lnet/minecraft/client/gui/screens/Overlay;"
+                    target = "Lnet/minecraft/client/Minecraft;getToastManager()Lnet/minecraft/client/gui/components/toasts/ToastManager;"
             )
     )
     private void barless$beforeGuiFlush(DeltaTracker deltaTracker, boolean bl, CallbackInfo ci, @Local GuiGraphics guiGraphics) {
@@ -26,6 +26,7 @@ public class RenderHookMixin {
         boolean shouldRender = mc.player == null || mc.screen != null;
         if (!shouldRender) return;
 
+        guiGraphics.nextStratum();
         TopButtons.renderAndHandle(guiGraphics);
         MoveWindowBar.renderAndHandle(guiGraphics);
     }
