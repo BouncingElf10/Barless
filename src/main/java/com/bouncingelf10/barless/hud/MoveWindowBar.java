@@ -40,7 +40,7 @@ public class MoveWindowBar {
 
         long handle = ((WindowAccessor) (Object) window).barless$getHandle();
         int screenW = window.getGuiScaledWidth();
-        double guiScale = window.getGuiScale();
+        double guiScale = (double) window.getScreenWidth() / window.getGuiScaledWidth();
 
         updateSlide(handle, guiScale);
         updateHover(handle, screenW, guiScale);
@@ -113,7 +113,7 @@ public class MoveWindowBar {
         int barBottom = barTop + BAR_HEIGHT + 6;
 
         if (state == GLFW.GLFW_PRESS) {
-            if (!dragging && hovered && guiY >= barTop && guiY <= barBottom) {
+            if (!dragging && prevMouseState == GLFW.GLFW_RELEASE && hovered && guiY >= barTop && guiY <= barBottom) {
                 if (WindowDragLock.tryAcquire(WindowDragLock.Owner.MOVE)) {
                     dragging = true;
                     dragStartMouseX = mx;
