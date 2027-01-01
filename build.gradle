@@ -36,7 +36,7 @@ dependencies {
 
 publishMods {
 	file = jar.archiveFile
-	changelog = "fixed window buttons and move bar not lining up with the mouse on retina and scaled displays, fixed window getting dragged when holding the mouse over the bar, fixed minecrafts hand and text cursors not showing, fixed clicks being off after resizing the window too small"
+	changelog = "added support for 26.4.1"
 	type = STABLE
 	modLoaders.add("fabric")
 
@@ -44,6 +44,7 @@ publishMods {
 		projectId = "1576204"
 		accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
 		minecraftVersions.add("26.4")
+		minecraftVersions.add("26.4.1")
 		client = true
 		server = true
 		requires("timelesslib")
@@ -52,6 +53,7 @@ publishMods {
 		projectId = "bXiW90yr"
 		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 		minecraftVersions.add("26.4")
+		minecraftVersions.add("26.4.1")
 		requires("timelesslib")
 	}
 }
